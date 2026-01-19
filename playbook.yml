@@ -1,0 +1,16 @@
+- name: Episode 12 - Environment Based Configuration
+  hosts: all
+  gather_facts: false
+
+  tasks:
+    - name: Display environment details
+      debug:
+        msg:
+          - "App Name: {{ app_name }}"
+          - "Environment: {{ env_name }}"
+          - "Running on Port: {{ app_port }}"
+
+    - name: Create environment-specific directory
+      file:
+        path: "/tmp/{{ env_name }}"
+        state: directory
